@@ -25,13 +25,17 @@ button { color:inherit; }
 .alignment-line { position:absolute; left:13%; right:8%; top:52%; height:1px; background:linear-gradient(90deg,transparent,rgba(138,174,220,.12),transparent); transform:rotate(var(--tilt)); transform-origin:40% center; }
 .celestial,.light-field,.penumbra,.umbra,.object-label,.shadow-label { transition:all .7s cubic-bezier(.2,.7,.1,1); }
 .celestial { position:absolute; z-index:7; transform:scale(var(--stage-zoom)); }.orb { position:absolute; inset:0; border-radius:50%; }
+.globe-canvas { position:absolute; inset:-8%; z-index:2; }
+.globe-canvas canvas { display:block; width:100%; height:100%; }
 .sun { width:210px; height:210px; left:4%; top:calc(52% - 105px); filter:drop-shadow(0 0 16px rgba(255,149,28,.62)) drop-shadow(0 0 48px rgba(255,126,12,.3)); }
+.sun .globe-canvas { inset:-12%; }
 .sun .orb { overflow:hidden; background-color:#f8a31f; background-image:url('/celestial-reference.png'); background-repeat:no-repeat; background-size:925px 520px; background-position:8px -178px; box-shadow:0 0 10px #ffd16a,0 0 28px #ff9e25,0 0 75px rgba(255,123,14,.48); }
 .sun .orb:before { display:none; }
 .solar-granules { display:none; }
 .corona { position:absolute; inset:-47px; border-radius:50%; background:radial-gradient(circle,rgba(255,209,101,.3) 0 36%,rgba(255,161,35,.16) 43%,rgba(255,125,12,.05) 56%,transparent 70%); animation:breathe 3s ease-in-out infinite; }
 .solar-flares { display:none; }
 .earth { width:160px; height:160px; right:9.5%; top:calc(52% - 80px); filter:drop-shadow(0 8px 18px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(48,142,244,.35)); }
+.earth .globe-canvas { inset:-6%; }
 .earth .orb { overflow:hidden; background-color:#0b3156; background-image:url('/celestial-reference.png'); background-repeat:no-repeat; background-size:722px 407px; background-position:-535px -147px; box-shadow:inset -7px -3px 15px rgba(0,0,0,.38),0 0 0 1px rgba(172,224,255,.55); }
 .land { display:none; }
 .land-a { width:46px;height:29px;left:14px;top:24px;border-radius:58% 24% 57% 30%;transform:rotate(-14deg);clip-path:polygon(4% 32%,27% 5%,62% 10%,78% 26%,98% 32%,80% 55%,69% 93%,45% 76%,33% 47%,9% 62%); }
@@ -41,6 +45,7 @@ button { color:inherit; }
 .atmosphere { position:absolute; inset:-4px; border-radius:50%; border:2px solid rgba(109,204,255,.62); box-shadow:0 0 8px rgba(75,185,255,.65),0 0 24px rgba(51,140,229,.3),inset 0 0 8px rgba(119,211,255,.35); }
 .orbit { position:absolute; z-index:9; width:19%; height:180px; left:49%; top:calc(52% - 90px); transform:rotate(var(--tilt)); transition:.7s; }
 .moon { width:70px; height:70px; left:calc(var(--progress) * .08% + 43%); top:calc(50% - 35px); filter:drop-shadow(0 8px 16px rgba(0,0,0,.68)); }
+.moon .globe-canvas { inset:-8%; }
 .moon .orb { overflow:hidden; background-color:#575a5c; background-image:url('/celestial-reference.png'); background-repeat:no-repeat; background-size:1008px 567px; background-position:-490px -280px; box-shadow:inset -5px -2px 9px rgba(0,0,0,.55),0 0 0 1px rgba(224,228,225,.3); }
 .maria,.craters { display:none; }
 .light-field { position:absolute; z-index:2; left:15%; right:12%; top:calc(52% - 110px); height:220px; transform:rotate(var(--tilt)); transform-origin:0 50%; opacity:.8; }.ray { position:absolute; left:0; right:0; height:1px; background:linear-gradient(90deg,rgba(255,198,91,.8),rgba(255,198,91,.12)); box-shadow:0 0 5px rgba(255,190,73,.3); }.ray-1{top:8%}.ray-2{top:28%}.ray-3{top:50%}.ray-4{top:72%}.ray-5{top:92%}

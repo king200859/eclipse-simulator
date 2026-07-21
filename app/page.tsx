@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { CelestialGlobe } from "./CelestialGlobe";
 
 type EclipseMode = "solar" | "lunar";
 
@@ -78,15 +79,9 @@ export default function Home() {
           <div className="light-field"><div className="ray ray-1" /><div className="ray ray-2" /><div className="ray ray-3" /><div className="ray ray-4" /><div className="ray ray-5" /></div>
           <div className="penumbra upper" /><div className="penumbra lower" /><div className="umbra" />
 
-          <div className="celestial sun">
-            <span className="corona" /><span className="solar-flares" /><span className="orb"><i className="solar-granules" /></span>
-          </div>
-          <div className="celestial earth">
-            <span className="atmosphere" />
-            <span className="orb"><i className="land land-a" /><i className="land land-b" /><i className="land land-c" /><i className="clouds" /><i className="earth-gloss" /></span>
-            <span className="night" />
-          </div>
-          <div className="orbit"><div className="celestial moon"><span className="orb"><i className="maria" /><i className="craters" /></span></div></div>
+          <div className="celestial sun"><span className="corona" /><CelestialGlobe kind="sun" label="沿自转轴旋转的三维太阳" /></div>
+          <div className="celestial earth"><span className="atmosphere" /><CelestialGlobe kind="earth" label="沿 23.4 度倾斜自转轴旋转的三维地球" /></div>
+          <div className="orbit"><div className="celestial moon"><CelestialGlobe kind="moon" label="沿自转轴旋转的三维月球" /></div></div>
 
           {showLabels && <>
             <div className="object-label label-sun"><b>太阳</b><span>光源</span></div>
