@@ -119,6 +119,7 @@ export default function Home() {
           <div className="toggle-row"><div><b>教学标注</b><span>显示天体与影区名称</span></div><button className={showLabels ? "toggle active" : "toggle"} onClick={() => setShowLabels(!showLabels)} aria-pressed={showLabels}><i /></button></div>
 
           <div className="legend"><span><i className="legend-ray" />太阳光线</span><span><i className="legend-penumbra" />半影</span><span><i className="legend-umbra" />本影</span></div>
+          <a className="texture-credit" href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer">天体纹理：Solar System Scope · CC BY 4.0</a>
         </aside>
       </section>
 
