@@ -19,8 +19,9 @@ export function CelestialGlobe({ kind, label }: { kind: GlobeKind; label: string
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, 1, .1, 10);
     camera.position.z = 3.25;
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
+    const renderer = new THREE.WebGLRenderer({ alpha: true, premultipliedAlpha: false, antialias: true, powerPreference: "high-performance" });
     renderer.setClearColor(0x000000, 0);
+    renderer.setClearAlpha(0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -62,11 +63,11 @@ export function CelestialGlobe({ kind, label }: { kind: GlobeKind; label: string
       globe.add(cloudSphere);
 
       const atmosphere = new THREE.Mesh(
-        new THREE.SphereGeometry(1.045, 72, 48),
+        new THREE.SphereGeometry(1.035, 72, 48),
         new THREE.ShaderMaterial({
-          transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
+          transparent: true, side: THREE.BackSide, blending: THREE.NormalBlending, depthWrite: false,
           vertexShader: `varying vec3 n;varying vec3 v;void main(){n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}`,
-          fragmentShader: `varying vec3 n;varying vec3 v;void main(){float rim=pow(1.-max(dot(n,v),0.),3.4);gl_FragColor=vec4(.12,.48,1.,rim*.72);}`,
+          fragmentShader: `varying vec3 n;varying vec3 v;void main(){float rim=pow(1.-max(dot(n,v),0.),4.2);gl_FragColor=vec4(.12,.48,1.,rim*.48);}`,
         })
       );
       globe.add(atmosphere);
