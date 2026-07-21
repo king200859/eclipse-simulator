@@ -78,9 +78,15 @@ export default function Home() {
           <div className="light-field"><div className="ray ray-1" /><div className="ray ray-2" /><div className="ray ray-3" /><div className="ray ray-4" /><div className="ray ray-5" /></div>
           <div className="penumbra upper" /><div className="penumbra lower" /><div className="umbra" />
 
-          <div className="celestial sun"><span className="corona" /><span className="orb" /></div>
-          <div className="celestial earth"><span className="atmosphere" /><span className="orb" /><span className="night" /></div>
-          <div className="orbit"><div className="celestial moon"><span className="orb" /></div></div>
+          <div className="celestial sun">
+            <span className="corona" /><span className="solar-flares" /><span className="orb"><i className="solar-granules" /></span>
+          </div>
+          <div className="celestial earth">
+            <span className="atmosphere" />
+            <span className="orb"><i className="land land-a" /><i className="land land-b" /><i className="land land-c" /><i className="clouds" /><i className="earth-gloss" /></span>
+            <span className="night" />
+          </div>
+          <div className="orbit"><div className="celestial moon"><span className="orb"><i className="maria" /><i className="craters" /></span></div></div>
 
           {showLabels && <>
             <div className="object-label label-sun"><b>太阳</b><span>光源</span></div>
