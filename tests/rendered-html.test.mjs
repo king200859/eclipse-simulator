@@ -52,6 +52,11 @@ test("keeps the finished site free of starter preview files", async () => {
   assert.doesNotMatch(page, /SkeletonPreview|codex-preview/);
   assert.doesNotMatch(layout, /Starter Project|codex-preview/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
-  const previewFiles = await readdir(new URL("../app/_sites-preview", import.meta.url));
+  let previewFiles = [];
+  try {
+    previewFiles = await readdir(new URL("../app/_sites-preview", import.meta.url));
+  } catch (error) {
+    if (error?.code !== "ENOENT") throw error;
+  }
   assert.deepEqual(previewFiles, []);
 });
